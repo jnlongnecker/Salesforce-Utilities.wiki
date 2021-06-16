@@ -1,0 +1,15 @@
+# SObjectMapper
+
+The SObjectMapper is a class with 2 overloaded static methods: MapToChildren and MapToParent. The purpose of the SObjectMapper is to easily input a parent and child SObject pair and create a map between the two SObjects. Due to the uncertain nature of being able to input any two SObjects, the resulting map returned is one that is of the generic SObject type.
+
+## MapToChildren
+
+#### `public static Map< SObject, List< SObject > > MapToChildren( List< SObject > parents, List< SObject > children );`
+
+This version of the MapToChildren method takes in two lists of SObjects, the first as the parent SObject and the second as the child SObject. An empty list of either parents or children will cause an IllegalArgumentException to be thrown, as will an input with parent objects having no relationship with the child objects. Use this version of the mapper if you need specific fields to be on the children and the parent objects or want a map of a more restricted set of values. Note that in order to successfully map the SObjects, the child objects MUST have the field that links them to the parent object populated. For example, this would mean you need to query for AccountId on Contact to link Account and Contact SObject lists.
+
+![Example Code](https://i.gyazo.com/a05c820918c10a1e94836f1452399c4c.png)
+
+#### `public static Map< SObject, List< SObject > > MapToChildren( List< SObject > parents, String childName );`
+
+This version of the MapToChildren method takes in a single list of SObjects, the parent list, and a String containing the name of the child class to map the parents to. The childName String must be the API name of the SObject. For example, if you wanted to map a list of Accounts to Contacts, you would input `'Contact'` as the childName. Similarly, if you had a custom object named MyObject that was a child of Account, you would input `'MyObject__c'` as the childName. Use this method when the fields of the child object are not necessary to be populated, or if you only need the field that associates the child objects to the parent objects.
