@@ -41,3 +41,5 @@ This version of the function takes in two Strings; the first being the API name 
 
 Below is some example code to show usage of the method:
 ![Example Code](https://i.gyazo.com/a2378df437749dcb36ae864f7eb5bc71.png)
+
+This code displays to the log the Account name of each Contact in the system as well as the Contact's first and last name. Note the two uses of SObjects: the first is that each key is a Contact, so it is valid to cast the key to a Contact variable and access fields using the . operator. The second use leaves the Account as an SObject and uses the `SObject.get( fieldName )` method in order to access the field information without needing to cast the SObject. Either approach is valid in either circumstance, so use the one that fits your needs the best.
