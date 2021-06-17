@@ -16,4 +16,7 @@ This version of the MapToChildren method takes in a single list of SObjects, the
 
 This version of the MapToChildren method takes in two Strings, the first being the name of the parent SObject and the second being the name of the child SObject. Both names must be the API names of the SObjects. Use this method only if you want a map of these objects with no fields populated except for the field that maps them together on the child SObject.
 
-![Example Code](https://i.gyazo.com/a05c820918c10a1e94836f1452399c4c.png)
+Below is some example code to show usage of the method:
+![Example Code](https://i.gyazo.com/aa4d1059598c4a1d251858946fa11400.png)
+
+This code prints to the debug log every Account in the system and all of the Contacts associated with each Account. Note the two uses of the SObjects: each key is an Account, so it is valid to cast the key in the key set to an Account variable and access fields with the . operator. The second use is that for each of the values associated with the key, we can access the desired field using the SObject.get( fieldName ) method, not having to cast the SObject to a Contact. Both are valid, it is up to your preference which to use.
