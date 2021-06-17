@@ -6,7 +6,7 @@ The SObjectMapper is a class with 2 overloaded static methods: MapToChildren and
 
 MapToChildren has 3 different overloaded signatures, described below, varying in their use for different use cases. The purpose of each method is to take in a parent-child SObject pair and map the parent SObjects as keys to describe their child SObjects. The return type of each method is a Map of type < SObject, List< SObject> >, meaning that each SObject key is mapped to a list of SObjects representing all of that key's children.
 
-c
+##### `public static Map< SObject, List< SObject > > MapToChildren( List< SObject > parents, List< SObject > children );`
 
 This version of the MapToChildren method takes in two lists of SObjects; the first as the parent SObject and the second as the child SObject. An empty list of either parents or children will cause an IllegalArgumentException to be thrown, as will an input with parent objects having no relationship with the child objects. Use this version of the mapper if you need specific fields to be on the children and the parent objects or want a map of a more restricted set of values. Note that in order to successfully map the SObjects, the child objects MUST have the field that links them to the parent object populated. For example, this would mean you need to query for AccountId on Contact to link Account and Contact SObject lists.
 
